@@ -1,3 +1,6 @@
+import pandas as pd
+from final_project.place import Place
+from final_project.host import Host
 class City:
     def __init__(self, size, area_rates):
         self.size = size
@@ -7,13 +10,45 @@ class City:
         self.hosts = []
 
     def initialize(self):
-        pass
+        self.places = []
+        for row in range(self.size):
+            for col in range(self.size):
+                place_id = row * self.size + col
+                place = Place(place_id, place_id, self)
+                self.places.append(place)
+
+        for place in self.places:
+            place.setup()
+
+        self.hosts = [Host(place.place_id, place, self) for place in self.places]
 
     def approve_bids(self, bids):
-        return []
+        if not bids:
+            return []
+        df = pd.DataFrame(bids)
+        df = df.sort_values("spread", ascending=False, kind="stable")
+        buyers_done = set()
+        places_sold = set()
+        approved = []
+        for bid in df.to_dict("records"):
+            if bid["buyer_id"] in buyers_done or bid["place_id"] in places_sold:
+                continue
+            approved.append(bid)
+            buyers_done.add(bid["buyer_id"])
+            places_sold.add(bid["place_id"])
+        return approved
 
     def execute_transactions(self, transactions):
-        pass
+        for t in transactions:
+            buyer = self.hosts[t["buyer_id"]]
+            seller = self.hosts[t["seller_id"]]
+            place = self.places[t["place_id"]]
+            buyer.profits -= t["bid_price"]
+            seller.profits += t["bid_price"]
+            seller.assets.remove(place.place_id)
+            buyer.assets.add(place.place_id)
+            place.host_id = buyer.host_id
+            place.price[self.step] = t["bid_price"]
 
     def clear_market(self):
         return []
