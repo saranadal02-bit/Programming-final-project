@@ -91,7 +91,7 @@ plt.grid(True, linestyle="--", alpha=0.5)
 plt.legend(title="Área")
 
 plt.tight_layout()
-plt.savefig("reports/graph2_v0.png", dpi=150)
+plt.savefig("reports/graph2_v1.png", dpi=150)
 plt.close()
 
 print("Simulación completada con éxito. Guardados reports/graph1.png y reports/graph2_v0.png")

@@ -58,8 +58,21 @@ class City:
         for host in self.hosts:
             bids.extend(host.make_bids())
 
-        # 3. Filter and approve valid bids
-        approved_transactions = self.approve_bids(bids)
+        # =========================================================
+        # 3. ORIGINAL RULE (Comentada con #):
+        # approved_transactions = self.approve_bids(bids)
+        # =========================================================
+
+        # 3. MODIFIED RULE: Filter bids so each buyer keeps only the bid with highest spread
+        filtered_bids = {}
+        for bid in bids:
+            buyer = bid['buyer_id']
+            if buyer not in filtered_bids or bid['spread'] > filtered_bids[buyer]['spread']:
+                filtered_bids[buyer] = bid
+        bids_to_approve = list(filtered_bids.values())
+
+        # Approve only the filtered bids
+        approved_transactions = self.approve_bids(bids_to_approve)
 
         # 4. Execute the approved purchases and sales
         if approved_transactions:
@@ -67,7 +80,7 @@ class City:
 
         # 5. Return the record of closed transactions
         return approved_transactions
-
+    
     def iterate(self):
         # 1. Advance the calendar clock
         self.step += 1
