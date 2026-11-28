@@ -3,7 +3,7 @@ import random
 import matplotlib.pyplot as plt
 from final_project.city import City
 
-# 1. Semilla fija para asegurar la reproducibilidad del experimento (Módulo 4)
+# 1. Semilla fija para asegurar la reproducibilidad (Módulo 4)
 random.seed(42)
 
 # 2. Configuración de tarifas por área (cuadrícula 10x10)
@@ -22,7 +22,12 @@ city.initialize()
 for step in range(180):
     city.iterate()
 
-# 5. Calcular la riqueza final de cada anfitrión (fondos + valor actual de pisos)
+# Crear directorio reports si no existe
+os.makedirs("reports", exist_ok=True)
+
+# =========================================================
+# GRÁFICO 1: Distribución de Riqueza Final por Anfitrión
+# =========================================================
 hosts_wealth = []
 for host in city.hosts:
     property_value = sum(
@@ -35,15 +40,10 @@ for host in city.hosts:
         "area": host.area
     })
 
-# 6. Ordenar anfitriones de menor a mayor riqueza
 hosts_wealth.sort(key=lambda x: x["wealth"])
-
-# 7. Crear y guardar el Gráfico 1 en la carpeta reports/
-os.makedirs("reports", exist_ok=True)
 
 wealths = [h["wealth"] for h in hosts_wealth]
 areas = [h["area"] for h in hosts_wealth]
-
 color_map = {0: "#1f77b4", 1: "#ff7f0e", 2: "#2ca02c", 3: "#d62728"}
 bar_colors = [color_map[a] for a in areas]
 
@@ -54,7 +54,6 @@ plt.xlabel("Anfitriones (ordenados de menor a mayor riqueza)")
 plt.ylabel("Riqueza Total ($)")
 plt.grid(axis="y", linestyle="--", alpha=0.5)
 
-# Añadir leyenda de áreas
 for area_id, color in color_map.items():
     plt.plot([], [], color=color, label=f"Área {area_id}", linewidth=6)
 plt.legend(title="Área de origen")
@@ -63,4 +62,36 @@ plt.tight_layout()
 plt.savefig("reports/graph1.png", dpi=150)
 plt.close()
 
-print("Simulación completada y reports/graph1.png guardado con éxito.")
+# =========================================================
+# GRÁFICO 2: Evolución del Precio Medio por Área
+# =========================================================
+plt.figure(figsize=(10, 6))
+
+for area_id, color in color_map.items():
+    prices_per_step = []
+    for step in range(180):
+        # Corregido: city.places es una lista de objetos Place
+        area_places = [p for p in city.places if p.area == area_id]
+        step_prices = []
+        for p in area_places:
+            if isinstance(p.price, dict) and step in p.price:
+                step_prices.append(p.price[step])
+            elif isinstance(p.price, list) and step < len(p.price):
+                step_prices.append(p.price[step])
+        
+        avg_price = sum(step_prices) / len(step_prices) if step_prices else 0
+        prices_per_step.append(avg_price)
+    
+    plt.plot(range(180), prices_per_step, label=f"Área {area_id}", color=color, linewidth=2)
+
+plt.title("Evolución del Precio Medio por Área (Regla Original)")
+plt.xlabel("Mes / Paso")
+plt.ylabel("Precio Medio ($)")
+plt.grid(True, linestyle="--", alpha=0.5)
+plt.legend(title="Área")
+
+plt.tight_layout()
+plt.savefig("reports/graph2_v1.png", dpi=150)
+plt.close()
+
+print("Simulación completada con éxito. Guardados reports/graph1.png y reports/graph2_v0.png")
