@@ -8,6 +8,7 @@ class City:
         self.step = 0
         self.places = []
         self.hosts = []
+        self.use_modified_rule = False
 
     def initialize(self):
         self.places = []
@@ -51,28 +52,25 @@ class City:
             place.price[self.step] = t["bid_price"]
 
     def clear_market(self):
-        # 1. Create an empty list for all bids made this month
+        # 1. Collect all bids from property owners this month
         bids = []
-
-        # 2. Collect bids from each property owner
         for host in self.hosts:
             bids.extend(host.make_bids())
 
-        # =========================================================
-        # 3. ORIGINAL RULE (Comentada con #):
-        # approved_transactions = self.approve_bids(bids)
-        # =========================================================
+        # 2. Filter bids if modified rule is active (keep max spread bid per buyer)
+        if self.use_modified_rule:
+            filtered_bids = {}
+            for bid in bids:
+                buyer = bid["buyer_id"]
+                if (
+                    buyer not in filtered_bids
+                    or bid["spread"] > filtered_bids[buyer]["spread"]
+                ):
+                    filtered_bids[buyer] = bid
+            bids = list(filtered_bids.values())
 
-        # 3. MODIFIED RULE: Filter bids so each buyer keeps only the bid with highest spread
-        filtered_bids = {}
-        for bid in bids:
-            buyer = bid['buyer_id']
-            if buyer not in filtered_bids or bid['spread'] > filtered_bids[buyer]['spread']:
-                filtered_bids[buyer] = bid
-        bids_to_approve = list(filtered_bids.values())
-
-        # Approve only the filtered bids
-        approved_transactions = self.approve_bids(bids_to_approve)
+        # 3. Approve transactions based on competitive criteria
+        approved_transactions = self.approve_bids(bids)
 
         # 4. Execute the approved purchases and sales
         if approved_transactions:
