@@ -1,28 +1,57 @@
-# Programming-final-project
+Programming-final-project
+👥 Group Members
+Leo: Leo Nuñez Serra (@lnunezserra)
+Valeria: Valeria Sanchez Riba (@valeriasanchez02)
+Sara: Sara Nadal Sarabia (@saranadal02-bit)
+Carles: Carles Salvadó Carbonell (@casaca22)
+🛠️ Setup and Execution
 
-## Data
+To set up the environment and run the project from scratch, execute the following commands in your terminal:
 
-- Dataset A: Barcelona (`bcn_listings.csv.gz`), Inside Airbnb, downloaded 26 November 2026.
-- Dataset B: Lisbon (`lisbon_listings.csv.gz`), Inside Airbnb, downloaded 26 November 2026.
+bash
+# 1. Create and activate the conda environment
+conda env create -f environment.yml
+conda activate final-project
 
-Raw data is not tracked by Git. To reproduce the analysis, place both files in `data/`.
+# 2. Install the local package in editable mode
+pip install -e .
 
-## Part 1: Simulation
+# 3. Run the algorithmic simulation
+python main.py
 
-This part simulates an Airbnb-like housing market on a 10×10 grid split into 4 areas with different nightly rates. Each step is one month and the simulation runs for 180 steps: places get occupied, hosts collect their rent and bid for neighbouring places, and the market approves the bids with the highest spread.
+To run the tests and the reproducibility check:
 
-**How to run:** activate the environment with `conda activate final-project` and run `python main.py` from the project root.
+bash
+python tests/test_place.py
+python tests/test_city.py
+python tests/check_reproducibility.py
+📁 Data
+Dataset A: Barcelona (bcn_listings.csv.gz), Inside Airbnb (downloaded 26 November 2026)
+Dataset B: Lisbon (lisbon_listings.csv.gz), Inside Airbnb (downloaded 26 November 2026)
 
-**Outputs:** `reports/graph1.png` (final wealth per host, sorted and coloured by area), and `reports/graph2_v0.png` / `reports/graph2_v1.png` (original vs. modified rule).
+Note: Raw data files (.csv and .gz) are excluded from version control via .gitignore and stored locally in data/. To reproduce Part 2, place both files in data/.
 
-**Reproducibility:** `main.py` sets `random.seed(42)` once at the start, so every run gives exactly the same results. You can check it with `python tests/check_reproducibility.py`, which runs the simulation twice and compares the final wealth of every host.
+🏙️ Part 1: Algorithmic Simulation
 
-## Part 2: Data analysis
+This part simulates an Airbnb-like housing market on a 10×10 grid split into 4 areas with different nightly rates across 180 steps (months).
 
-This part compares how concentrated Airbnb listings are in two cities. We measure what share of all listings is held by the 10% of hosts with the most listings.
+Simulation Mechanics: places generate monthly revenue based on occupancy, hosts collect profits and bid for neighbouring properties, and market clearing executes valid transactions based on bid spreads.
+Rule Modification: compares the baseline clearing rule with a modified rule that limits each buyer to its single highest-spread bid per month (use_modified_rule = True in City). Fewer sales go through, so prices rise more slowly.
+Reproducibility: fully reproducible using random.seed(42) at the start of execution. tests/check_reproducibility.py runs the simulation twice and checks that every host ends with exactly the same wealth.
+Outputs Generated: reports/graph1.png (final host wealth distribution) and reports/graph2_v0.png / reports/graph2_v1.png (average sale price evolution with the original vs. the modified rule).
+📈 Part 2: Empirical Data Analysis
 
-Dataset B covers the whole Lisbon metropolitan area (Sintra, Cascais, Oeiras and others), so it is filtered down to the 24 freguesias of the municipality of Lisbon. Without that filter we would be comparing a city with a region. After filtering, the two samples are comparable: 14,913 listings in Barcelona and 15,019 in Lisbon.
+This part compares host concentration between the Barcelona and Lisbon datasets from Inside Airbnb.
 
-**How to run:** place the two `.csv.gz` files in `data/` and run every cell in `notebooks/part2.ipynb`. The first cell writes `data/clean_A.csv` and `data/clean_B.csv`; the analysis cell writes `reports/graph3.png`.
+Research Question: does property ownership concentrate among a small percentage of top hosts in short-term rental markets?
+Data Preparation: Lisbon listings are filtered to the 24 freguesias of the municipality to ensure geographic comparability with Barcelona. After filtering, the two samples are comparable: 14,913 listings in Barcelona and 15,019 in Lisbon.
+How to run: place the two .csv.gz files in data/ and run every cell in notebooks/part2.ipynb.
+Outputs Generated: reports/graph3.png, illustrating the proportion of total listings controlled by top hosts across room types.
+Result: the top 10% of hosts hold 59% of listings in Barcelona and 51% in Lisbon, so in both cities a small group of hosts controls about half of the market, and Barcelona is more concentrated. The gap is largest for entire homes (62% vs. 50%), the main listing type in both cities, and smaller for private rooms (49% vs. 45%). Hotel rooms and shared rooms show lower concentration, but they are very small samples (fewer than 100 listings each), so they should be read with caution.
+🔀 How We Worked
 
-**Result:** the top 10% of
+Every task was developed on its own branch and merged through a Pull Request reviewed by another team member: part1 for the simulation and part2 for the data analysis, both merged into main at the end. Nobody pushed directly to main.
+
+🎤 Presentation
+
+The three slides are in reports/presentation.pdf.
