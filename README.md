@@ -2,8 +2,8 @@
 
 ## Data
 
-- Dataset A: Barcelona (`bcn_listings.csv.gz`), Inside Airbnb, downloaded [FECHA — pedir a Valeria].
-- Dataset B: Lisbon (`lisbon_listings.csv.gz`), Inside Airbnb, downloaded [FECHA — pedir a Valeria].
+- Dataset A: Barcelona (`bcn_listings.csv.gz`), Inside Airbnb, downloaded 26 November 2026.
+- Dataset B: Lisbon (`lisbon_listings.csv.gz`), Inside Airbnb, downloaded 26 November 2026.
 
 Raw data is not tracked by Git. To reproduce the analysis, place both files in `data/`.
 
