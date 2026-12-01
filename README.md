@@ -1,10 +1,11 @@
 # Programming Final Project
 
 ## Group Members
-- **Leo:** Leo Nuñez Serra (@lnunezserra)
-- **Valeria:** Valeria Sanchez Riba (@valeriasanchez02)
-- **Sara:** Sara Nadal Sarabia (@saranadal02-bit)
-- **Carles:** Carles Salvadó Carbonell (@casaca22)
+
+- **Leo:** Leo Nuñez Serra (`@lnunezserra`)
+- **Valeria:** Valeria Sanchez Riba (`@valeriasanchez02`)
+- **Sara:** Sara Nadal Sarabia (`@saranadal02-bit`)
+- **Carles:** Carles Salvadó Carbonell (`@casaca22`)
 
 ---
 
@@ -54,14 +55,14 @@ This part simulates an Airbnb-like housing market on a 10×10 grid split into 4 
 
 ### Visualizations & Graph Explanation
 - **Graph 1 (`reports/graph1.png`):** A vertical bar chart representing final host wealth after 180 months, sorted from smallest to largest wealth and color-coded by each host's area of origin.
-- **Graph 2 Files (`reports/graph2_v0.png`, `reports/graph2_v1.png`, and `reports/graph2.png`):** 
-  - `graph2_v0.png`: Tracks market concentration / price evolution under the baseline clearing rule (`v0`).
-  - `graph2_v1.png`: Tracks the same metrics under the modified single-bid clearing rule (`v1`).
-  - `graph2.png`: The combined comparative graph plotting both `v0` and `v1` on the same axis, illustrating how restricting buyers to one bid per month slows down property concentration over time.
+- **Graph 2 Files (`reports/graph2_v0.png`, `reports/graph2_v1.png`, and `reports/graph2.png`):**
+  - `graph2_v0.png`: Tracks property concentration under the baseline clearing rule (`v0`).
+  - `graph2_v1.png`: Tracks the same metric under the modified single-bid clearing rule (`v1`).
+  - `graph2.png`: The combined comparative graph plotting both `v0` and `v1` on the same axis. Concentration forms in the first thirty months and the market then stops trading, so the two rules only diverge at month 145, ending at 12% instead of 15%.
 
 ---
 
-## Part 2: Empirical Data Analysis & Research Dynamics
+## Part 2: Empirical Data Analysis
 
 ### Research Question & Rationale
 - **Core Question:** *Does short-term rental property ownership concentrate among a small percentage of top hosts, and how does this concentration vary across cities and room types?*
@@ -69,14 +70,15 @@ This part simulates an Airbnb-like housing market on a 10×10 grid split into 4 
 
 ### Data Cleaning & Variable Selection
 - **Data Selection:** Filtered raw listing fields to extract key variables: `host_id`, `room_type`, `price`, and `neighbourhood_cleansed`.
-- **Geographic Comparability:** Lisbon listings were filtered specifically to the 24 *freguesias* of the central municipality to ensure spatial and sample size comparability with Barcelona (~14,913 listings in Barcelona vs. 15,019 in Lisbon).
+- **Geographic Comparability:** Lisbon listings were filtered specifically to the 24 *freguesias* of the central municipality to ensure spatial and sample size comparability with Barcelona (14,913 listings in Barcelona vs. 15,019 in Lisbon).
+- **How to run:** Place the two `.csv.gz` files in `data/` and run every cell in `notebooks/part2.ipynb`.
 
 ### Visualization & Main Findings
 - **Graph 3 (`reports/graph3.png`):** Comparative visualization showing the percentage of total listings controlled by the top 10% of hosts across room types.
-- **Key Findings:** 
+- **Key Findings:**
   1. The top 10% of hosts control **59% of listings in Barcelona** and **51% in Lisbon**, confirming strong market concentration in both cities.
-  2. Concentration is highest for *Entire home/apt* (62% in Barcelona vs. 50% in Lisbon), which constitutes the main market segment in both destinations.
-  3. *Hotel rooms* and *Shared rooms* show lower concentration, but represent small sample sizes (<100 listings) and should be interpreted with caution.
+  2. Concentration is highest for *Entire home/apt* (62% in Barcelona vs. 50% in Lisbon), which constitutes the main market segment in both destinations. For *Private rooms* the gap is much smaller (49% vs. 45%).
+  3. *Hotel rooms* and *Shared rooms* show lower concentration, but represent small sample sizes (fewer than 100 listings each) and should be interpreted with caution.
 
 ---
 
@@ -86,7 +88,7 @@ Every task was developed on dedicated feature branches and merged via Pull Reque
 - `part1` branch for the algorithmic simulation mechanics and visual outputs.
 - `part2` branch for the empirical data analysis and notebook integration.
 - `fix/tests-and-cleanup` branch for test suite refactoring and repo structure cleanup.
-- All feature branches were reviewed and merged into `main` at project milestones. No direct commits were made to `main`.
+- All feature branches were reviewed and merged into `main` at project milestones.
 
 ---
 
@@ -94,5 +96,5 @@ Every task was developed on dedicated feature branches and merged via Pull Reque
 
 The final three-slide presentation is stored in `reports/presentation.pdf`:
 - **Slide 1:** Baseline simulation mechanics and original market evolution (`graph2_v0.png`).
-- **Slide 2:** Explanation of the market clearing rule change (code comparison), supported by `graph2_v1.png` and the combined comparison plot `graph2.png` (showing `v0` vs. `v1` on the same graph).
+- **Slide 2:** Explanation of the market clearing rule change (code comparison), supported by `graph2_v1.png` and the combined comparison plot `graph2.png`.
 - **Slide 3:** Empirical findings on host concentration in Barcelona vs. Lisbon (`graph3.png`).
