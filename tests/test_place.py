@@ -1,10 +1,5 @@
 import random
-import sys
-from pathlib import Path
-
-# Make the src/ folder importable so the tests can run without installing the package
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from final_project.place import Place  # noqa: E402
+from final_project.place import Place
 
 AREA_RATES = {0: (100, 200), 1: (50, 250), 2: (250, 350), 3: (150, 450)}
 
