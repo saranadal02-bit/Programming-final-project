@@ -12,7 +12,7 @@ bids = [
 ]
 ok = c.approve_bids(bids)
 assert len(ok) == 1 and ok[0]["buyer_id"] == 2, ok  # only buyer 2 should win
-print("Prova 1 OK")
+print("Test 1 OK")
 
 # Test 2: same buyer makes two bids -> only the highest spread is approved
 bids = [
@@ -21,7 +21,7 @@ bids = [
 ]
 ok = c.approve_bids(bids)
 assert len(ok) == 1 and ok[0]["place_id"] == 6, ok  # place 6 has the bigger spread
-print("Prova 2 OK")
+print("Test 2 OK")
 
 # Test 3: execute_transactions moves the money and the place
 c.initialize()  # create places and hosts
@@ -33,5 +33,5 @@ assert c.hosts[5].profits == 5000  # seller got the money
 assert 5 in c.hosts[1].assets and 5 not in c.hosts[5].assets  # place changed owner
 assert c.places[5].host_id == 1  # place knows its new owner
 assert c.places[5].price[1] == 5000  # sale price saved at step 1
-print("Prova 3 OK")
-print("Totes les proves de City han passat")
+print("Test 3 OK")
+print("All City tests passed")

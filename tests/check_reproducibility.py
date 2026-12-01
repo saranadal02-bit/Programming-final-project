@@ -1,7 +1,7 @@
-"""Comprova que la simulació és reproduïble: dues execucions amb la llavor 42
-han de donar exactament la mateixa riquesa per a cada host."""
-import random
+"""Check that the simulation is reproducible: two runs with seed 42
+must yield the exact same wealth for each host."""
 
+import random
 from final_project.city import City
 
 SIZE = 10
@@ -21,7 +21,7 @@ def run_simulation():
         value = host.profits
         for place_id in host.assets:
             place = city.places[place_id]
-            value += place.price[max(place.price)]  # últim preu del pis
+            value += place.price[max(place.price)]  # last property price
         wealth.append(value)
     return wealth
 
@@ -30,7 +30,7 @@ first = run_simulation()
 second = run_simulation()
 
 if first == second:
-    print("Reproduible: les dues execucions donen la mateixa riquesa per als", len(first), "hosts.")
+    print("Reproducible: both runs yield the exact same wealth for all", len(first), "hosts.")
 else:
     diffs = [i for i in range(len(first)) if first[i] != second[i]]
-    print("NO reproduible: hi ha", len(diffs), "hosts amb riquesa diferent. Exemple host", diffs[0])
+    print("NOT reproducible:", len(diffs), "hosts have different wealth. Example host:", diffs[0])
